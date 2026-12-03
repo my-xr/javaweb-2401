@@ -22,7 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
-@Component
+//@Component
 public class LoginInterceptor implements HandlerInterceptor {
 
     private static final Logger log = LoggerFactory.getLogger(LoginInterceptor.class);

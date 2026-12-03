@@ -127,21 +127,23 @@ public class UserServiceImpl implements UserService {
             return "用户名或密码错误";
         }
 
-//        StpUtil.login(user.getId());
+        StpUtil.login(user.getId());
+
+        return StpUtil.getTokenInfo().getTokenValue();
 
         // 生成token并返回
 //        return StpUtil.getTokenInfo().getTokenValue();
 
-        User user1 = userMapper.selectByIdWithRoles(user.getId());
-
-        System.out.println(user1.getRoles());
-
-        String role = "";
-        if(user1.getRoles() != null && !user1.getRoles().isEmpty()){
-            role = user1.getRoles().getFirst().getRoleCode();
-        }
-
-        return jwtUtil.generateToken(user.getId(), user.getUsername(), role);
+//        User user1 = userMapper.selectByIdWithRoles(user.getId());
+//
+//        System.out.println(user1.getRoles());
+//
+//        String role = "";
+//        if(user1.getRoles() != null && !user1.getRoles().isEmpty()){
+//            role = user1.getRoles().getFirst().getRoleCode();
+//        }
+//
+//        return jwtUtil.generateToken(user.getId(), user.getUsername(), role);
     }
 
     private Role toRole(UserRoleVO vo) {

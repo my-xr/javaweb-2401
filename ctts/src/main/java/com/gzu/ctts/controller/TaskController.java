@@ -1,5 +1,8 @@
 package com.gzu.ctts.controller;
 
+import cn.dev33.satoken.annotation.SaCheckOr;
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaCheckRole;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gzu.ctts.common.Result;
@@ -20,6 +23,10 @@ public class TaskController {
     private TaskService taskService;
 
     @PostMapping("/pages")
+    @SaCheckOr(
+            role = @SaCheckRole("ADMIN"),
+            permission = @SaCheckPermission("TASK_READ")
+    )
     public Result<IPage<Task>> getTasks(@RequestBody TaskDTO taskDTO, @RequestParam Integer pageNum, @RequestParam Integer pageSize) {
         IPage<Task> page = new Page<>(pageNum, pageSize);
         return Result.success(taskService.list(page, taskDTO));
@@ -37,7 +44,7 @@ public class TaskController {
     }
 
     @GetMapping("/{id}")
-    public Result<Task> getById(@PathVariable Long id){
+    public Result<Task> getById(@PathVariable Long id) {
         return Result.success(taskService.getById(id));
     }
 
@@ -64,7 +71,7 @@ public class TaskController {
     }
 
     @PostMapping("/options")
-    public Result<List<Task>> getDataByOptions(@RequestBody TaskDTO taskDTO){
+    public Result<List<Task>> getDataByOptions(@RequestBody TaskDTO taskDTO) {
         return Result.success(taskService.getDataByOptions(taskDTO));
     }
 

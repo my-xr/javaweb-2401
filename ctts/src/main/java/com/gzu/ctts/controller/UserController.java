@@ -3,8 +3,6 @@ package com.gzu.ctts.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gzu.ctts.common.Result;
-import com.gzu.ctts.common.context.CurrentUserContext;
-import com.gzu.ctts.common.login.LoginUser;
 import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.dto.UserDTO;
 import com.gzu.ctts.entity.User;
@@ -31,6 +29,7 @@ public class UserController {
     public Result<List<UserVO>> getAllUsers(@RequestParam int pageNum, @RequestParam int pageSize) {
         IPage<User> page = new Page<>(pageNum, pageSize);
         return Result.success(userService.getByPage(page));
+
     }
 
     // 注册用户
