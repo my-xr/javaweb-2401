@@ -1,6 +1,10 @@
 package com.gzu.ctts.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.gzu.ctts.common.jwt.JwtUtil;
+import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.dto.UserDTO;
 import com.gzu.ctts.entity.Role;
 import com.gzu.ctts.entity.User;
@@ -31,6 +35,8 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     private final RoleMapper roleMapper;
+
+    private final JwtUtil jwtUtil;
 
     @Override
     public UserVO getUserById(Long id) {
@@ -101,6 +107,41 @@ public class UserServiceImpl implements UserService {
         UserVO userVO = new UserVO();
         BeanUtils.copyProperties(user, userVO);
         return userVO;
+    }
+
+    @Override
+    public String loginUser(LoginUserDTO userDTO) {
+
+        // 1. 根据username查询用户信息
+        LambdaQueryWrapper<User> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(User::getUsername, userDTO.getUsername());
+        User user = userMapper.selectOne(queryWrapper);
+
+        if (user == null) {
+            return "用户名或密码错误";
+        }
+
+        boolean match = passwordEncoder.matches(userDTO.getPassword(), user.getPassword());
+
+        if (!match) {
+            return "用户名或密码错误";
+        }
+
+//        StpUtil.login(user.getId());
+
+        // 生成token并返回
+//        return StpUtil.getTokenInfo().getTokenValue();
+
+        User user1 = userMapper.selectByIdWithRoles(user.getId());
+
+        System.out.println(user1.getRoles());
+
+        String role = "";
+        if(user1.getRoles() != null && !user1.getRoles().isEmpty()){
+            role = user1.getRoles().getFirst().getRoleCode();
+        }
+
+        return jwtUtil.generateToken(user.getId(), user.getUsername(), role);
     }
 
     private Role toRole(UserRoleVO vo) {
